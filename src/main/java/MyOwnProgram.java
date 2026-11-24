@@ -1,20 +1,22 @@
 
-import java.util.Scanner;
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class MyOwnProgram {
 
     public static void main(String[] args) {
+        // Initialising variables
         int choice = 0;
         boolean continueProgram = true;
         String continueYN;
+        // Loading Scanner
         Scanner scanner = new Scanner(System.in);
         // Creating arrays for program
-        ArrayList<GameReview> reviewOfGames = new ArrayList<GameReview>(); 
+        ArrayList<GameReview> reviewOfGames = new ArrayList<GameReview>();
 
-
-        while (continueProgram) {
+        while (continueProgram) { // While Loop for Main menu
             do {
+                // Main menu
                 System.out.println("Welcome!  Please select from the following options: ");
                 System.out.println("1. Add a review");
                 System.out.println("2. View all reviews");
@@ -36,6 +38,11 @@ public class MyOwnProgram {
 
                 case 2:
                     viewReviews(reviewOfGames);
+                    break;
+
+                case 3:
+                    System.out.println("Thank you for using our Game Review system!");
+                    System.exit(0);
                     break;
 
                 default:
@@ -86,27 +93,25 @@ public class MyOwnProgram {
 
     private static void viewReviews(ArrayList<GameReview> reviewOfGames) {
 
-       
-            System.out.println("***********************************");
-            System.out.println("******GAME REVIEW SYSTEM***********");
-            System.out.println("***********************************");
-        for(int i = 0; i < reviewOfGames.size(); i++){
+        System.out.println("***********************************");
+        System.out.println("******GAME REVIEW SYSTEM***********");
+        System.out.println("***********************************");
+        for (int i = 0; i < reviewOfGames.size(); i++) {
             GameReview review = reviewOfGames.get(i);
             System.out.println("");
             System.out.println("***********************************");
-            System.out.println("record "+ (i+1));
+            System.out.println("Record #" + (i + 1));
+            System.out.println("Game:");
             System.out.println(review.getGameName());
-            System.out.println("Pros");
+            System.out.println("Pros:");
             System.out.println(review.getPositiveReview());
-            System.out.println("Cons");
+            System.out.println("Cons:");
             System.out.println(review.getNegativeReview());
-            System.out.println("Rated");
-            System.out.println(review.getGameRating());
+            System.out.println("Rated:");
+            System.out.println(review.getGameRating() + " stars!");
             System.out.println("***********************************");
             System.out.println("");
 
-
-            
         }
 
     }
