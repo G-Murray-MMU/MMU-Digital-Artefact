@@ -1,7 +1,7 @@
 
-import java.util.ArrayList;
 import java.util.Scanner;
 
+import logic.Manager;
 import model.GameReview;
 
 public class MyOwnProgram {
@@ -14,7 +14,7 @@ public class MyOwnProgram {
         // Loading Scanner
         Scanner scanner = new Scanner(System.in);
         // Creating arrays for program
-        ArrayList<GameReview> reviewOfGames = new ArrayList<GameReview>();
+        Manager appManager = new Manager();
 
         while (continueProgram) { // While Loop for Main menu
             do {
@@ -35,11 +35,11 @@ public class MyOwnProgram {
 
             switch (choice) {
                 case 1:
-                    addReview(scanner, reviewOfGames);
+                    addReview(scanner, appManager);
                     break;
 
                 case 2:
-                    viewReviews(reviewOfGames);
+                    viewReviews(appManager);
                     break;
 
                 case 3:
@@ -69,7 +69,7 @@ public class MyOwnProgram {
         scanner.close();
     }
 
-    private static void addReview(Scanner reviewScanner, ArrayList<GameReview> reviewOfGames) {
+    private static void addReview(Scanner reviewScanner, Manager manager) {
         System.out.println("Welcome!  Please enter the computer game you wish to review.");
         String gameName = reviewScanner.nextLine();
         System.out.println("You are reviewing " + gameName + ". Good choice!");
@@ -79,27 +79,31 @@ public class MyOwnProgram {
         System.out.println("If you created it, what do you think you could do to improve it?");
         String negativeReview = reviewScanner.nextLine();
         System.out.println("That's great.  Thanks.");
+        int gameRating;
+        do {
         System.out.println("How many Stars would you rate it on a scale of 1-10, 1 being awful, 10 being the best!");
-        int gameRating = reviewScanner.nextInt();
+        gameRating = reviewScanner.nextInt();
         reviewScanner.nextLine();
+        } while ((gameRating <1) || (gameRating >10));
 
         // Create object to hold reviews
         GameReview review = new GameReview(gameName, positiveReview, negativeReview, gameRating);
 
         // Add review to arrayList
-        reviewOfGames.add(review);
+        manager.addReview(review);
+
 
         System.out.println("Perfect.");
 
     }
 
-    private static void viewReviews(ArrayList<GameReview> reviewOfGames) {
+    private static void viewReviews(Manager manager) {
 
         System.out.println("***********************************");
         System.out.println("******GAME REVIEW SYSTEM***********");
         System.out.println("***********************************");
-        for (int i = 0; i < reviewOfGames.size(); i++) {
-            GameReview review = reviewOfGames.get(i);
+        for (int i = 0; i < manager.getReviews().size(); i++) {
+            GameReview review = manager.getReviews().get(i);
             System.out.println("");
             System.out.println("***********************************");
             System.out.println("Record #" + (i + 1));
