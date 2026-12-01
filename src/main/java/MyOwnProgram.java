@@ -70,14 +70,23 @@ public class MyOwnProgram {
     }
 
     private static void addReview(Scanner reviewScanner, Manager manager) {
+        String gameName;
+        do{
         System.out.println("Welcome!  Please enter the computer game you wish to review.");
-        String gameName = reviewScanner.nextLine();
+        gameName = reviewScanner.nextLine();
+        } while (gameName.equals(""));
         System.out.println("You are reviewing " + gameName + ". Good choice!");
+        String positiveReview;
+        do{
         System.out.println("Tell me, what do you enjoy about " + gameName + "?");
-        String positiveReview = reviewScanner.nextLine();
+        positiveReview = reviewScanner.nextLine();
+        } while (positiveReview.equals(""));
         System.out.println("Interesting...");
+        String negativeReview;
+        do{
         System.out.println("If you created it, what do you think you could do to improve it?");
-        String negativeReview = reviewScanner.nextLine();
+        negativeReview = reviewScanner.nextLine();
+        } while (negativeReview.equals(""));
         System.out.println("That's great.  Thanks.");
         int gameRating;
         do {
