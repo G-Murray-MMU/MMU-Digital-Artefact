@@ -13,8 +13,13 @@ public class Manager {
         this._reviewOfGames = new ArrayList<GameReview>();
     }
 
-    public void addGames(GameReview review){
+    public void addReview(GameReview review){
                 _reviewOfGames.add(review);
     }
+
+    public ArrayList<GameReview> getReviews(){
+        return this._reviewOfGames;
+    }
+
 
 }
