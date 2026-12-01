@@ -71,36 +71,35 @@ public class MyOwnProgram {
 
     private static void addReview(Scanner reviewScanner, Manager manager) {
         String gameName;
-        do{
-        System.out.println("Welcome!  Please enter the computer game you wish to review.");
-        gameName = reviewScanner.nextLine();
+        do {
+            System.out.println("Welcome!  Please enter the computer game you wish to review.");
+            gameName = reviewScanner.nextLine();
         } while (gameName.equals(""));
         System.out.println("You are reviewing " + gameName + ". Good choice!");
         String positiveReview;
-        do{
-        System.out.println("Tell me, what do you enjoy about " + gameName + "?");
-        positiveReview = reviewScanner.nextLine();
+        do {
+            System.out.println("Tell me, what do you enjoy about " + gameName + "?");
+            positiveReview = reviewScanner.nextLine();
         } while (positiveReview.equals(""));
         System.out.println("Interesting...");
         String negativeReview;
-        do{
-        System.out.println("If you created it, what do you think you could do to improve it?");
-        negativeReview = reviewScanner.nextLine();
+        do {
+            System.out.println("If you created it, what do you think you could do to improve it?");
+            negativeReview = reviewScanner.nextLine();
         } while (negativeReview.equals(""));
         System.out.println("That's great.  Thanks.");
         int gameRating;
         do {
-        System.out.println("How many Stars would you rate it on a scale of 1-10, 1 being awful, 10 being the best!");
-        gameRating = reviewScanner.nextInt();
-        reviewScanner.nextLine();
-        } while ((gameRating <1) || (gameRating >10));
+            System.out.println("How many Stars would you rate it on a scale of 1-10, 1 being awful, 10 being the best!");
+            gameRating = reviewScanner.nextInt();
+            reviewScanner.nextLine();
+        } while ((gameRating < 1) || (gameRating > 10));
 
         // Create object to hold reviews
         GameReview review = new GameReview(gameName, positiveReview, negativeReview, gameRating);
 
         // Add review to arrayList
         manager.addReview(review);
-
 
         System.out.println("Perfect.");
 
