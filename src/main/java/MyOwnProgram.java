@@ -22,7 +22,8 @@ public class MyOwnProgram {
                 System.out.println("Welcome!  Please select from the following options: ");
                 System.out.println("1. Add a review");
                 System.out.println("2. View all reviews");
-                System.out.println("3. Exit");
+                System.out.println("3. Search for review");
+                System.out.println("4. Exit");
                 System.out.println("Press 1, 2 or 3 and press enter");
                 choice = scanner.nextInt();
                 scanner.nextLine();
