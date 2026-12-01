@@ -13,13 +13,21 @@ public class Manager {
         this._reviewOfGames = new ArrayList<GameReview>();
     }
 
-    public void addReview(GameReview review){
-                _reviewOfGames.add(review);
+    public void addReview(GameReview review) {
+        _reviewOfGames.add(review);
     }
 
-    public ArrayList<GameReview> getReviews(){
+    public ArrayList<GameReview> getReviews() {
         return this._reviewOfGames;
     }
 
+    public GameReview searchForGame(String gameName) {
 
+        for (GameReview review : _reviewOfGames){
+            if (review.getGameName().equalsIgnoreCase(gameName)){
+                return review;
+            }
+        }
+        return null;
+    }
 }

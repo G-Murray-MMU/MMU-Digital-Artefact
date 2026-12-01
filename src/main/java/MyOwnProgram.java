@@ -22,16 +22,16 @@ public class MyOwnProgram {
                 System.out.println("Welcome!  Please select from the following options: ");
                 System.out.println("1. Add a review");
                 System.out.println("2. View all reviews");
-                System.out.println("3. Search for review");
+                System.out.println("3. Search for a review");
                 System.out.println("4. Exit");
-                System.out.println("Press 1, 2 or 3 and press enter");
+                System.out.println("Press 1, 2, 3 or 4 and press enter");
                 choice = scanner.nextInt();
                 scanner.nextLine();
-                if (!(choice >= 1 && choice <= 3)) {
+                if (!(choice >= 1 && choice <= 4)) {
                     System.out.println(choice + " is an incorrect entry.");
 
                 }
-            } while (!(choice >= 1 && choice <= 3));
+            } while (!(choice >= 1 && choice <= 4));
             System.out.println("You chose " + choice);
 
             switch (choice) {
@@ -44,6 +44,10 @@ public class MyOwnProgram {
                     break;
 
                 case 3:
+                    searchReviews(scanner, appManager);
+                    break;
+
+                case 4:
                     System.out.println("Thank you for using our Game Review system!");
                     System.exit(0);
                     break;
@@ -108,27 +112,51 @@ public class MyOwnProgram {
 
     private static void viewReviews(Manager manager) {
 
-        System.out.println("***********************************");
-        System.out.println("******GAME REVIEW SYSTEM***********");
-        System.out.println("***********************************");
+        System.out.println("------------------------------------");
+        System.out.println("--------GAME REVIEW SYSTEM----------");
+        System.out.println("------------------------------------");
         for (int i = 0; i < manager.getReviews().size(); i++) {
             GameReview review = manager.getReviews().get(i);
             System.out.println("");
-            System.out.println("***********************************");
-            System.out.println("Record #" + (i + 1));
-            System.out.println("Game:");
-            System.out.println(review.getGameName());
-            System.out.println("Pros:");
-            System.out.println(review.getPositiveReview());
-            System.out.println("Cons:");
-            System.out.println(review.getNegativeReview());
-            System.out.println("Rated:");
-            System.out.println(review.getGameRating() + " stars!");
-            System.out.println("***********************************");
+            System.out.println("------------------------------------");
+            System.out.println("------ Record #" + (i + 1) + "------");
+            System.out.println("Game: " + review.getGameName());
+            System.out.println("Pros: " + review.getPositiveReview());
+            System.out.println("Cons: " + review.getNegativeReview());
+            System.out.println("Rated: " + review.getGameRating() + " stars!");
+            System.out.println("-----------------------------------");
             System.out.println("");
 
         }
 
+    }
+
+    private static void searchReviews(Scanner searchScanner, Manager manager){
+
+        String searchGameString;
+        do {
+        System.out.println("Please enter the game name you wish to search for:");
+        searchGameString = searchScanner.nextLine();
+        } while (searchGameString.equals(""));
+        System.out.println("Searching for " + searchGameString + "...");
+
+        GameReview review = manager.searchForGame(searchGameString);
+
+        if (review != null){
+            System.out.println("");
+            System.out.println("------------------------------------");
+            System.out.println("---- Review of: " + review.getGameName() + " ----");
+            System.out.println("Pros: " + review.getPositiveReview());
+            System.out.println("Cons: " + review.getNegativeReview());
+            System.out.println("Rated: " + review.getGameRating());
+            System.out.println("------------------------------------");
+            
+        }
+        else{
+            System.out.println("Sorry, review not found");
+        }
+
+        
     }
 
 }
