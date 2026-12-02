@@ -1,4 +1,5 @@
 
+import java.util.ArrayList;
 import java.util.Scanner;
 
 import logic.Manager;
@@ -131,32 +132,31 @@ public class MyOwnProgram {
 
     }
 
-    private static void searchReviews(Scanner searchScanner, Manager manager){
+    private static void searchReviews(Scanner searchScanner, Manager manager) {
 
         String searchGameString;
         do {
-        System.out.println("Please enter the game name you wish to search for:");
-        searchGameString = searchScanner.nextLine();
+            System.out.println("Please enter the game name you wish to search for:");
+            searchGameString = searchScanner.nextLine();
         } while (searchGameString.equals(""));
         System.out.println("Searching for " + searchGameString + "...");
 
-        GameReview review = manager.searchForGame(searchGameString);
+        ArrayList<GameReview> reviews = manager.searchForGame(searchGameString);
 
-        if (review != null){
-            System.out.println("");
-            System.out.println("------------------------------------");
-            System.out.println("---- Review of: " + review.getGameName() + " ----");
-            System.out.println("Pros: " + review.getPositiveReview());
-            System.out.println("Cons: " + review.getNegativeReview());
-            System.out.println("Rated: " + review.getGameRating());
-            System.out.println("------------------------------------");
-            
-        }
-        else{
+        if (!reviews.isEmpty()) {
+            for (GameReview review : reviews) {
+                System.out.println("");
+                System.out.println("------------------------------------");
+                System.out.println("---- Review of: " + review.getGameName() + " ----");
+                System.out.println("Pros: " + review.getPositiveReview());
+                System.out.println("Cons: " + review.getNegativeReview());
+                System.out.println("Rated: " + review.getGameRating());
+                System.out.println("------------------------------------");
+            }
+        } else {
             System.out.println("Sorry, review not found");
         }
 
-        
     }
 
 }
