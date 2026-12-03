@@ -1,3 +1,8 @@
+/*
+ Manager stores and manages all game reviews.
+ This class adds, searches and retrieves reviews.
+*/
+
 package logic;
 
 import java.util.ArrayList;
@@ -6,28 +11,33 @@ import model.GameReview;
 
 public class Manager {
 
+    // Creates all game reviews entered by the users in this array
     private ArrayList<GameReview> _reviewOfGames;
 
-    //constructors
+    // Creates the constructors to store the game reviews
     public Manager() {
         this._reviewOfGames = new ArrayList<GameReview>();
     }
 
+    // Adds a new game review object to the list of stored reviews
     public void addReview(GameReview review) {
         _reviewOfGames.add(review);
     }
 
+    // returns all reviews stored in the array list
     public ArrayList<GameReview> getReviews() {
         return this._reviewOfGames;
     }
 
+    // Searches all games and returns all games that match a chosen search term
     public ArrayList<GameReview> searchForGame(String gameName) {
 
         ArrayList<GameReview> matchingGames = new ArrayList<>();
 
+        // Checks all reviews for a partial match
         for (GameReview review : _reviewOfGames) {
             if (review.getGameName().toLowerCase().contains(gameName.toLowerCase())) {
-                matchingGames.add(review);
+                matchingGames.add(review); // adding each game that matches search term
 
             }
 

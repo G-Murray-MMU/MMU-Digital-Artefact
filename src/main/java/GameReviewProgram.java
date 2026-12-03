@@ -1,5 +1,6 @@
 
 import java.util.ArrayList;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 import logic.Manager;
@@ -26,12 +27,17 @@ public class MyOwnProgram {
                 System.out.println("3. Search for a review");
                 System.out.println("4. Exit");
                 System.out.println("Press 1, 2, 3 or 4 and press enter");
-                choice = scanner.nextInt();
-                scanner.nextLine();
-                if (!(choice >= 1 && choice <= 4)) {
+                try {
+                    choice = scanner.nextInt();
+                    scanner.nextLine();
+                    if (!(choice >= 1 && choice <= 4)) {
+                        System.out.println(choice + " is an incorrect entry.");
+                    }
+                } catch (InputMismatchException e) {
                     System.out.println(choice + " is an incorrect entry.");
-
+                    scanner.nextLine();
                 }
+
             } while (!(choice >= 1 && choice <= 4));
             System.out.println("You chose " + choice);
 
@@ -60,10 +66,10 @@ public class MyOwnProgram {
             do {
                 System.out.println("do you want to continue? y/n");
                 continueYN = scanner.nextLine();
-            } while ((!continueYN.equals("y")) && (!continueYN.equals("n")));
-            if (continueYN.toLowerCase().equals("y")) {
+            } while ((!continueYN.toLowerCase().equals("y")) && (!continueYN.toLowerCase().equals("n")));
+            if (continueYN.equals("y")) {
                 continueProgram = true;
-            } else if (continueYN.toLowerCase().equals("n")) {
+            } else if (continueYN.equals("n")) {
                 continueProgram = false;
 
             }
@@ -94,12 +100,17 @@ public class MyOwnProgram {
             negativeReview = reviewScanner.nextLine();
         } while (negativeReview.equals(""));
         System.out.println("That's great.  Thanks.");
-        int gameRating;
+        int gameRating = 0;
+        try{
         do {
             System.out.println("How many Stars would you rate it on a scale of 1-10, 1 being awful, 10 being the best!");
             gameRating = reviewScanner.nextInt();
             reviewScanner.nextLine();
         } while ((gameRating < 1) || (gameRating > 10));
+    } catch (InputMismatchException e){
+        System.out.println("Invalid rating!");
+        reviewScanner.nextLine();
+    }
 
         // Create object to hold reviews
         GameReview review = new GameReview(gameName, positiveReview, negativeReview, gameRating);
