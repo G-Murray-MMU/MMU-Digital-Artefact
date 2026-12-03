@@ -6,6 +6,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "GameReviewProgram",
+            "request": "launch",
+            "mainClass": "GameReviewProgram",
+            "projectName": "Digital-artefact"
+        },
+        {
+            "type": "java",
             "name": "MyOwnProgram",
             "request": "launch",
             "mainClass": "MyOwnProgram",

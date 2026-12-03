@@ -6,7 +6,7 @@ import java.util.Scanner;
 import logic.Manager;
 import model.GameReview;
 
-public class MyOwnProgram {
+public class GameReviewProgram {
 
     public static void main(String[] args) {
         // Initialising variables
@@ -101,16 +101,21 @@ public class MyOwnProgram {
         } while (negativeReview.equals(""));
         System.out.println("That's great.  Thanks.");
         int gameRating = 0;
-        try{
         do {
             System.out.println("How many Stars would you rate it on a scale of 1-10, 1 being awful, 10 being the best!");
-            gameRating = reviewScanner.nextInt();
-            reviewScanner.nextLine();
-        } while ((gameRating < 1) || (gameRating > 10));
-    } catch (InputMismatchException e){
-        System.out.println("Invalid rating!");
-        reviewScanner.nextLine();
-    }
+            try {
+                gameRating = reviewScanner.nextInt();
+                reviewScanner.nextLine();
+                if (!(gameRating >= 1 && gameRating <= 10)) {
+                    System.out.println(gameRating + " is an incorrect entry.");
+                }
+            } catch (InputMismatchException e) {
+                System.out.println("Incorrect entry.");
+                reviewScanner.nextLine();
+            }
+
+        } while (!(gameRating >= 1 && gameRating <= 10));
+        System.out.println("You chose " + gameRating);
 
         // Create object to hold reviews
         GameReview review = new GameReview(gameName, positiveReview, negativeReview, gameRating);
