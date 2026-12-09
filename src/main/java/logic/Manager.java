@@ -44,4 +44,11 @@ public class Manager {
         }
         return matchingGames;
     }
+
+        public void deleteReview(int reviewNumber) {
+
+        _reviewOfGames.remove(reviewNumber - 1);
+
+        
+    }
 }

@@ -25,12 +25,13 @@ public class GameReviewProgram {
                 System.out.println("1. Add a review");
                 System.out.println("2. View all reviews");
                 System.out.println("3. Search for a review");
-                System.out.println("4. Exit");
-                System.out.println("Press 1, 2, 3 or 4 and press enter");
+                System.out.println("4. Delete a review");
+                System.out.println("5. Exit");
+                System.out.println("Press 1, 2, 3, 4 or 5 and press enter");
                 try {
                     choice = scanner.nextInt();
                     scanner.nextLine();
-                    if (!(choice >= 1 && choice <= 4)) {
+                    if (!(choice >= 1 && choice <= 5)) {
                         System.out.println(choice + " is an incorrect entry.");
                     }
                 } catch (InputMismatchException e) {
@@ -38,7 +39,7 @@ public class GameReviewProgram {
                     scanner.nextLine();
                 }
 
-            } while (!(choice >= 1 && choice <= 4));
+            } while (!(choice >= 1 && choice <= 5));
             System.out.println("You chose " + choice);
 
             switch (choice) {
@@ -55,9 +56,12 @@ public class GameReviewProgram {
                     break;
 
                 case 4:
-                    System.out.println("Thank you for using our Game Review system!");
-                    System.exit(0);
+                    deleteReview(scanner, appManager);
                     break;
+
+                case 5:
+                    System.out.println("Thank you for using our Game Review system!");
+                    return;
 
                 default:
                     System.out.println("Error! incorrect choice!");
@@ -173,6 +177,61 @@ public class GameReviewProgram {
             System.out.println("Sorry, review not found");
         }
 
+    }
+
+    private static void deleteReview(Scanner deleteScanner, Manager manager) {
+
+        if (manager.getReviews().isEmpty()) {
+            System.out.println("There are no reviews to delete");
+            return;
+        }
+        System.out.println("------------------------------------");
+        System.out.println("--------GAME REVIEW SYSTEM----------");
+        System.out.println("------------------------------------");
+        for (int i = 0; i < manager.getReviews().size(); i++) {
+            GameReview review = manager.getReviews().get(i);
+            System.out.println("");
+            System.out.println("------------------------------------");
+            System.out.println("------ Record #" + (i + 1) + "------");
+            System.out.println("Game: " + review.getGameName());
+            System.out.println("Pros: " + review.getPositiveReview());
+            System.out.println("Cons: " + review.getNegativeReview());
+            System.out.println("Rated: " + review.getGameRating() + " stars!");
+            System.out.println("-----------------------------------");
+            System.out.println("");
+
+        }
+        int deleteReviewRecordNumber = 0;
+        int totalReviews = manager.getReviews().size();
+        String deleteConfirm;
+        do{
+        System.out.println("Please enter Record number you wish to delete: ");
+
+        try {
+            deleteReviewRecordNumber = deleteScanner.nextInt();
+            deleteScanner.nextLine();
+            if ((deleteReviewRecordNumber > totalReviews) || (deleteReviewRecordNumber <= 0)) {
+                System.out.println(deleteReviewRecordNumber + " is an incorrect entry.");
+            }
+        } catch (InputMismatchException e) {
+            System.out.println("Incorrect entry.");
+            deleteScanner.nextLine();
+        }
+    } while ((deleteReviewRecordNumber > totalReviews) || (deleteReviewRecordNumber <= 0));
+        do {
+            System.out.println("You have selected record # " + deleteReviewRecordNumber);
+            System.out.println("Are you sure? Y/N");
+            deleteConfirm = deleteScanner.nextLine();
+        } while ((!deleteConfirm.toLowerCase().equals("y")) && (!deleteConfirm.toLowerCase().equals("n")));
+
+        if (deleteConfirm.toLowerCase().equals("y")) {
+            manager.deleteReview(deleteReviewRecordNumber);
+            System.out.println("Record " + deleteReviewRecordNumber + " deleted");
+        } else if (deleteConfirm.toLowerCase().equals("n")) {
+            System.out.println("Delete cancelled");
+            return;
+
+        }
     }
 
 }
