@@ -1,11 +1,13 @@
 /*
  Manager stores and manages all game reviews.
  This class adds, searches and retrieves reviews.
-*/
-
+ */
 package logic;
 
 import java.util.ArrayList;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
 
 import model.GameReview;
 
@@ -45,10 +47,34 @@ public class Manager {
         return matchingGames;
     }
 
-        public void deleteReview(int reviewNumber) {
+    public void deleteReview(int reviewNumber) {
 
         _reviewOfGames.remove(reviewNumber - 1);
 
-        
     }
+
+    public void saveToFile() {
+        try {
+            File reviewFile = new File("reviewDataFile.txt");
+            if (reviewFile.createNewFile()) {
+                System.out.println("Save file created!");
+            } else {
+                System.out.println("Save file already exists!");
+            }
+
+            FileWriter saveFileWrite = new FileWriter(reviewFile);
+            for (GameReview review : _reviewOfGames) {
+
+                String reviewLine = (review.getGameName() + "|" + review.getPositiveReview() + "|" + review.getNegativeReview() + "|" + review.getGameRating() + "\n");
+                saveFileWrite.write(reviewLine);
+
+            }
+            saveFileWrite.close();
+
+        } catch (IOException e) {
+            System.out.println("An error occurred!");
+
+        }
+    }
+
 }

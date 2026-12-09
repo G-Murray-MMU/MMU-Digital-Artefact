@@ -26,12 +26,13 @@ public class GameReviewProgram {
                 System.out.println("2. View all reviews");
                 System.out.println("3. Search for a review");
                 System.out.println("4. Delete a review");
-                System.out.println("5. Exit");
-                System.out.println("Press 1, 2, 3, 4 or 5 and press enter");
+                System.out.println("5. Save all reviews");
+                System.out.println("6. Exit");
+                System.out.println("Press 1, 2, 3, 4, 5 or 6 and press enter");
                 try {
                     choice = scanner.nextInt();
                     scanner.nextLine();
-                    if (!(choice >= 1 && choice <= 5)) {
+                    if (!(choice >= 1 && choice <= 6)) {
                         System.out.println(choice + " is an incorrect entry.");
                     }
                 } catch (InputMismatchException e) {
@@ -39,7 +40,7 @@ public class GameReviewProgram {
                     scanner.nextLine();
                 }
 
-            } while (!(choice >= 1 && choice <= 5));
+            } while (!(choice >= 1 && choice <= 6));
             System.out.println("You chose " + choice);
 
             switch (choice) {
@@ -60,6 +61,10 @@ public class GameReviewProgram {
                     break;
 
                 case 5:
+                    saveAllReviews(appManager);
+                    break;    
+
+                case 6:
                     System.out.println("Thank you for using our Game Review system!");
                     return;
 
@@ -232,6 +237,20 @@ public class GameReviewProgram {
             return;
 
         }
+    }
+
+    private static void saveAllReviews(Manager manager) {
+
+        if (manager.getReviews().isEmpty()){
+            System.out.println("There are no reviews to save.");
+            return;
+        }
+
+        manager.saveToFile();
+        System.out.println("Reviews successfully saved!");
+
+        
+        
     }
 
 }
