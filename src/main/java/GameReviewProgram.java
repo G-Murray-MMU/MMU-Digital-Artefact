@@ -27,20 +27,22 @@ public class GameReviewProgram {
                 System.out.println("3. Search for a review");
                 System.out.println("4. Delete a review");
                 System.out.println("5. Save all reviews");
-                System.out.println("6. Exit");
-                System.out.println("Press 1, 2, 3, 4, 5 or 6 and press enter");
+                System.out.println("6. Load all reviews");
+                System.out.println("7. Exit");
+                System.out.println("Press 1, 2, 3, 4, 5, 6 or 7 and press enter");
                 try {
                     choice = scanner.nextInt();
                     scanner.nextLine();
-                    if (!(choice >= 1 && choice <= 6)) {
+                    if (!(choice >= 1 && choice <= 7)) {
                         System.out.println(choice + " is an incorrect entry.");
                     }
                 } catch (InputMismatchException e) {
                     System.out.println(choice + " is an incorrect entry.");
+                    choice = 0;
                     scanner.nextLine();
                 }
 
-            } while (!(choice >= 1 && choice <= 6));
+            } while (!(choice >= 1 && choice <= 7));
             System.out.println("You chose " + choice);
 
             switch (choice) {
@@ -62,9 +64,13 @@ public class GameReviewProgram {
 
                 case 5:
                     saveAllReviews(appManager);
-                    break;    
+                    break;
 
                 case 6:
+                    loadAllReviews(appManager);
+                    break;
+
+                case 7:
                     System.out.println("Thank you for using our Game Review system!");
                     return;
 
@@ -138,6 +144,11 @@ public class GameReviewProgram {
 
     private static void viewReviews(Manager manager) {
 
+        if (manager.getReviews().isEmpty()) {
+            System.out.println("There are no reviews to view.");
+            return;
+        }
+
         System.out.println("------------------------------------");
         System.out.println("--------GAME REVIEW SYSTEM----------");
         System.out.println("------------------------------------");
@@ -158,6 +169,11 @@ public class GameReviewProgram {
     }
 
     private static void searchReviews(Scanner searchScanner, Manager manager) {
+
+        if (manager.getReviews().isEmpty()) {
+            System.out.println("There are no reviews to search.");
+            return;
+        }
 
         String searchGameString;
         do {
@@ -209,20 +225,20 @@ public class GameReviewProgram {
         int deleteReviewRecordNumber = 0;
         int totalReviews = manager.getReviews().size();
         String deleteConfirm;
-        do{
-        System.out.println("Please enter Record number you wish to delete: ");
+        do {
+            System.out.println("Please enter Record number you wish to delete: ");
 
-        try {
-            deleteReviewRecordNumber = deleteScanner.nextInt();
-            deleteScanner.nextLine();
-            if ((deleteReviewRecordNumber > totalReviews) || (deleteReviewRecordNumber <= 0)) {
-                System.out.println(deleteReviewRecordNumber + " is an incorrect entry.");
+            try {
+                deleteReviewRecordNumber = deleteScanner.nextInt();
+                deleteScanner.nextLine();
+                if ((deleteReviewRecordNumber > totalReviews) || (deleteReviewRecordNumber <= 0)) {
+                    System.out.println(deleteReviewRecordNumber + " is an incorrect entry.");
+                }
+            } catch (InputMismatchException e) {
+                System.out.println("Incorrect entry.");
+                deleteScanner.nextLine();
             }
-        } catch (InputMismatchException e) {
-            System.out.println("Incorrect entry.");
-            deleteScanner.nextLine();
-        }
-    } while ((deleteReviewRecordNumber > totalReviews) || (deleteReviewRecordNumber <= 0));
+        } while ((deleteReviewRecordNumber > totalReviews) || (deleteReviewRecordNumber <= 0));
         do {
             System.out.println("You have selected record # " + deleteReviewRecordNumber);
             System.out.println("Are you sure? Y/N");
@@ -241,7 +257,7 @@ public class GameReviewProgram {
 
     private static void saveAllReviews(Manager manager) {
 
-        if (manager.getReviews().isEmpty()){
+        if (manager.getReviews().isEmpty()) {
             System.out.println("There are no reviews to save.");
             return;
         }
@@ -249,8 +265,10 @@ public class GameReviewProgram {
         manager.saveToFile();
         System.out.println("Reviews successfully saved!");
 
-        
-        
+    }
+
+    private static void loadAllReviews(Manager manager) {
+        manager.loadFromFile();
     }
 
 }

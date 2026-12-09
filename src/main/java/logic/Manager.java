@@ -5,9 +5,11 @@
 package logic;
 
 import java.util.ArrayList;
+import java.util.Scanner;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.io.FileNotFoundException;
 
 import model.GameReview;
 
@@ -75,6 +77,33 @@ public class Manager {
             System.out.println("An error occurred!");
 
         }
+    }
+
+    public void loadFromFile(){
+        _reviewOfGames.clear();
+
+        try {
+            File reviewFile = new File ("reviewDataFile.txt");       
+            Scanner loadReader = new Scanner(reviewFile);
+            while(loadReader.hasNextLine()){
+
+                String data = loadReader.nextLine();
+                String[] partsOfData = data.split("\\|");
+                int gameRating = Integer.parseInt(partsOfData[3]);
+                GameReview review = new GameReview(partsOfData[0], partsOfData[1], partsOfData[2], gameRating);
+                _reviewOfGames.add(review);
+
+                
+            }     
+            
+            System.out.println("Data loaded successfully.");
+            loadReader.close();
+            
+        } catch (FileNotFoundException e) {
+
+            System.out.println("File not found!");
+        }
+
     }
 
 }
