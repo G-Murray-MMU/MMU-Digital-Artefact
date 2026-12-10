@@ -5,36 +5,37 @@ import org.junit.jupiter.api.Test;
 
 public class GameReviewTest {
 
-    // Junit Test class 1
+    // Junit Tests for GameReview.java
+    // TC-040 Checks the GameReview object is correctly created, 
+    // constructors store the values correct and getters return the stored values.
     @Test
-    void TC001_testGettersHappyPath() {
+    void TC040_testGettersHappyPath() {
 
         GameReview review = new GameReview("Minecraft", "it's Good", "sometimes it lags", 7);
 
         assertEquals("Minecraft", review.getGameName());
-        assertEquals("it's Good", review.getPositiveReview());
-        assertEquals("sometimes it lags", review.getNegativeReview());
+        assertEquals("It's good", review.getPositiveReview());
+        assertEquals("Sometimes it lags", review.getNegativeReview());
         assertEquals(7, review.getGameRating());
 
-        
-    }
-    
-    @Test
-    void TC002_testGetGameName() {
-
-        GameReview review = new GameReview("Roblox", "it's Good", "sometimes it lags", 7);
-
-        assertEquals("Roblox", review.getGameName());
-        
     }
 
-    // Junit Test class 2
+    // TC-041 Checks values can be updated after the object is created, 
+    // setters correctly work and getters update returned values.
     @Test
-    void testPositiveReview() {
+    void TC041_testSettersHappyPath() {
 
-        GameReview review = new GameReview("Minecraft", "it's Good", "sometimes it lags", 7);
+        GameReview review = new GameReview("Roblox", "it's average", "the graphics", 1);
 
-        assertEquals("it's Good", review.getPositiveReview());
+        review.setGameName("Pacman");
+        review.setPositiveReview("It's chompy!");
+        review.setNegativeReview("Need more monsters");
+        review.setGameRating(10);
+
+        assertEquals("Pacman", review.getGameName());
+        assertEquals("It's chompy!", review.getPositiveReview());
+        assertEquals("Need more monsters", review.getNegativeReview());
+        assertEquals(10, review.getGameRating());
 
     }
 

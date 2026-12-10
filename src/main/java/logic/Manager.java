@@ -1,7 +1,9 @@
 /*
- Manager stores and manages all game reviews.
- This class adds, searches and retrieves reviews.
+* Manager stores and manages all game reviews.
+* This class adds, searches, retrieves and deletes reviews.
+* It also saves and loads all reviews to/from file  
  */
+
 package logic;
 
 import java.util.ArrayList;
@@ -49,12 +51,15 @@ public class Manager {
         return matchingGames;
     }
 
+
+    // Deletes a review
     public void deleteReview(int reviewNumber) {
 
         _reviewOfGames.remove(reviewNumber - 1);
 
     }
 
+    // Saves all reviews to a text file
     public void saveToFile() {
         try {
             File reviewFile = new File("reviewDataFile.txt");
@@ -79,6 +84,7 @@ public class Manager {
         }
     }
 
+    // Loads all reviews from file back into the ArrayList
     public void loadFromFile(){
         _reviewOfGames.clear();
 
