@@ -1,3 +1,9 @@
+/* 
+* ErrorLog.java is a class that provides logging functionality.
+* Errors are written to errorlog.txt toether with date and timestamp
+* to help with analysis of defects.
+ */
+
 package logic;
 
 import java.io.File;
@@ -7,15 +13,10 @@ import java.time.LocalDateTime;
 
 public class ErrorLog {
 
+    //creation of logFile and logLine message
     public static void logError(String errorMessage) {
         try {
             File logFile = new File("errorLog.txt");
-            if (logFile.createNewFile()) {
-                System.out.println("Log file created!");
-            } else {
-                System.out.println("Log file already exists!");
-            }
-
             FileWriter logErrorWriter = new FileWriter(logFile, true);
             String logLine = LocalDateTime.now() + " - " + errorMessage + "\n";
             logErrorWriter.write(logLine);
@@ -27,7 +28,7 @@ public class ErrorLog {
 
         }
     }
-
+    // Delete logFile
     public static void deleteLog() {
 
             File logFile = new File("errorLog.txt");
