@@ -80,6 +80,7 @@ public class Manager {
 
         } catch (IOException e) {
             System.out.println("An error occurred!");
+            ErrorLog.logError("Manager: Line 83 - An error occurred!");
 
         }
     }
@@ -108,6 +109,7 @@ public class Manager {
         } catch (FileNotFoundException e) {
 
             System.out.println("File not found!");
+            ErrorLog.logError("Manager: Line 112 - File not found!");
         }
 
     }

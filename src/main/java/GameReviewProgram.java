@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
+import logic.ErrorLog;
 import logic.Manager;
 import model.GameReview;
 
@@ -44,19 +45,22 @@ public class GameReviewProgram {
                 System.out.println("4. Delete a review");
                 System.out.println("5. Save all reviews");
                 System.out.println("6. Load all reviews");
-                System.out.println("7. Exit" + colour[5]);
-                System.out.println(colour[4] + "Press 1, 2, 3, 4, 5, 6 or 7 and press enter" + colour[5]);
+                System.out.println("7. Delete log file");
+                System.out.println("8. Exit" + colour[5]);
+                System.out.println(colour[4] + "Press 1, 2, 3, 4, 5, 6, 7 or 8 and press enter" + colour[5]);
                 try {
                     choice = scanner.nextInt();
                     scanner.nextLine();
                     if (!(choice >= 1 && choice <= 7)) {
                         System.out.println(colour[0] + choice + " is an incorrect entry." + colour[5]);
                         choice = 0;
+                        ErrorLog.logError("Line 56 - " + choice + " is an incorrect entry.");
                     }
                 } catch (InputMismatchException e) {
                     System.out.println(colour[0] + "Incorrect entry."+ colour[5]);
                     choice = 0; // resetting choice to stop an invalid choice staying in the memory.
                     scanner.nextLine();
+                    ErrorLog.logError("Line 62 - Incorrect entry.");
                 }
 
             } while (!(choice >= 1 && choice <= 7));
@@ -88,11 +92,16 @@ public class GameReviewProgram {
                     break;
 
                 case 7:
+                    ErrorLog.deleteLog();
+                    break;    
+
+                case 8:
                     System.out.println(colour[2] + "Thank you for using our Game Review system. Goodbye!" + colour[5]);
                     return;
 
                 default:
-                    System.out.println(colour[0] + "Error! incorrect choice!" + colour[5]);
+                    System.out.println(colour[0] + "Error! Incorrect choice!" + colour[5]);
+                    ErrorLog.logError("Line 99 - Error! Incorrect choice!");
                     break;
             }
             // do while to loop "do you want to continue"
@@ -149,9 +158,11 @@ public class GameReviewProgram {
                 }
             } catch (InputMismatchException e) {
                 System.out.println(colour[0] + "Incorrect entry." + colour[5]);
+                ErrorLog.logError("Line 156 - Incorrect entry.");
                 reviewScanner.nextLine();
             } catch (NumberFormatException e){
                 System.out.println(colour[0] + "Incorrect entry." + colour[5]);
+                ErrorLog.logError("Line 160 - Incorrect entry.");
             }
 
         } while (!(gameRating >= 1 && gameRating <= 10));
@@ -172,6 +183,7 @@ public class GameReviewProgram {
 
         if (manager.getReviews().isEmpty()) {
             System.out.println(colour[0] + "There are no reviews to view." + colour[5]);
+            ErrorLog.logError("Line 181 - There are no reviews to view.");
             return;
         }
 
@@ -199,6 +211,7 @@ public class GameReviewProgram {
 
         if (manager.getReviews().isEmpty()) {
             System.out.println(colour[0] + "There are no reviews to search." + colour[5]);
+            ErrorLog.logError("Line 209 - There are no reviews to search.");
             return;
         }
 
@@ -222,7 +235,8 @@ public class GameReviewProgram {
                 System.out.println(colour[2] + "------------------------------------" + colour[5]);
             }
         } else {
-            System.out.println(colour[0] + "Sorry, review not found" + colour[5]);
+            System.out.println(colour[0] + "Sorry, review not found." + colour[5]);
+            ErrorLog.logError("Line 234 - Review not found.");
         }
 
     }
@@ -231,7 +245,8 @@ public class GameReviewProgram {
     private static void deleteReview(Scanner deleteScanner, Manager manager) {
 
         if (manager.getReviews().isEmpty()) {
-            System.out.println(colour[0] + "There are no reviews to delete"+ colour[5]);
+            System.out.println(colour[0] + "There are no reviews to delete."+ colour[5]);
+            ErrorLog.logError("Line 244 -There are no reviews to delete.");
             return;
         }
         // viewReview method used to list all reviews with review numbers
@@ -251,9 +266,11 @@ public class GameReviewProgram {
                 deleteScanner.nextLine();
                 if ((deleteReviewRecordNumber > totalReviews) || (deleteReviewRecordNumber <= 0)) {
                     System.out.println(colour[0] + deleteReviewRecordNumber + " is an incorrect entry." + colour[5]);
+                    ErrorLog.logError("Line 264 - " + deleteReviewRecordNumber + " is an incorrect entry.");
                 }
             } catch (InputMismatchException e) {
                 System.out.println(colour[0] + "Incorrect entry." + colour[5]);
+                ErrorLog.logError("Line 268 - Incorrect entry.");
                 deleteScanner.nextLine();
             }
         } while ((deleteReviewRecordNumber > totalReviews) || (deleteReviewRecordNumber <= 0));
@@ -278,6 +295,7 @@ public class GameReviewProgram {
 
         if (manager.getReviews().isEmpty()) {
             System.out.println(colour[0] + "There are no reviews to save." + colour[5]);
+            ErrorLog.logError("Line 293 - There are no reviews to save.");
             return;
         }
 
