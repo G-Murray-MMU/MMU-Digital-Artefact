@@ -15,10 +15,20 @@ import model.GameReview;
 
 public class GameReviewProgram {
 
+            public static String[] colour = {
+            "\u001B[31m", // red 0
+            "\u001B[32m", // green 1
+            "\u001B[33m", // yellow 2
+            "\u001B[37m", // white 3
+            "\u001B[34m", // blue 4
+            "\u001B[0m" // reset 5
+        };
+
     public static void main(String[] args) {
         int choice = 0;
         boolean continueProgram = true;
         String continueYN;
+
         // Creates scanner object for user input
         Scanner scanner = new Scanner(System.in);
         // Creating Manager object to store and manage the reviews
@@ -27,30 +37,30 @@ public class GameReviewProgram {
         while (continueProgram) { // While Loop for Main menu
             do {
                 // Main menu
-                System.out.println("Welcome!  Please select from the following options: ");
+                System.out.println(colour[1] + "Welcome!  Please select from the following options: ");
                 System.out.println("1. Add a review");
                 System.out.println("2. View all reviews");
                 System.out.println("3. Search for a review");
                 System.out.println("4. Delete a review");
                 System.out.println("5. Save all reviews");
                 System.out.println("6. Load all reviews");
-                System.out.println("7. Exit");
-                System.out.println("Press 1, 2, 3, 4, 5, 6 or 7 and press enter");
+                System.out.println("7. Exit" + colour[5]);
+                System.out.println(colour[4] + "Press 1, 2, 3, 4, 5, 6 or 7 and press enter" + colour[5]);
                 try {
                     choice = scanner.nextInt();
                     scanner.nextLine();
                     if (!(choice >= 1 && choice <= 7)) {
-                        System.out.println(choice + " is an incorrect entry.");
+                        System.out.println(colour[0] + choice + " is an incorrect entry." + colour[5]);
                         choice = 0;
                     }
                 } catch (InputMismatchException e) {
-                    System.out.println("Incorrect entry.");
+                    System.out.println(colour[0] + "Incorrect entry."+ colour[5]);
                     choice = 0; // resetting choice to stop an invalid choice staying in the memory.
                     scanner.nextLine();
                 }
 
             } while (!(choice >= 1 && choice <= 7));
-            System.out.println("You chose " + choice);
+            System.out.println(colour[2] + "You chose " + choice + colour[5]);
 
             switch (choice) {
                 case 1:
@@ -78,16 +88,16 @@ public class GameReviewProgram {
                     break;
 
                 case 7:
-                    System.out.println("Thank you for using our Game Review system!");
+                    System.out.println(colour[2] + "Thank you for using our Game Review system. Goodbye!" + colour[5]);
                     return;
 
                 default:
-                    System.out.println("Error! incorrect choice!");
+                    System.out.println(colour[0] + "Error! incorrect choice!" + colour[5]);
                     break;
             }
             // do while to loop "do you want to continue"
             do {
-                System.out.println("do you want to continue? y/n");
+                System.out.println(colour[1] + "do you want to continue? y/n"+ colour[5]);
                 continueYN = scanner.nextLine();
             } while ((!continueYN.toLowerCase().equals("y")) && (!continueYN.toLowerCase().equals("n")));
             if (continueYN.equals("y")) {
@@ -99,7 +109,7 @@ public class GameReviewProgram {
 
         }
 
-        System.out.println("This code has now ended.  Goodbye!");
+        System.out.println(colour[2] + "This code has now ended.  Goodbye!" + colour[5]);
 
         scanner.close();
     }
@@ -108,21 +118,21 @@ public class GameReviewProgram {
         // Add game name
         String gameName;
         do {
-            System.out.println("Welcome!  Please enter the computer game you wish to review.");
+            System.out.println(colour[1] + "Please enter the computer game you wish to review." + colour[5]);
             gameName = reviewScanner.nextLine();
         } while (gameName.equals(""));
         System.out.println("You are reviewing " + gameName + ". Good choice!");
         // Add positive review
         String positiveReview;
         do {
-            System.out.println("Tell me, what do you enjoy about " + gameName + "?");
+            System.out.println(colour[1] + "Tell me, what do you enjoy about " + gameName + "?" + colour[5]);
             positiveReview = reviewScanner.nextLine();
         } while (positiveReview.equals(""));
         System.out.println("Interesting...");
         // Add negative review
         String negativeReview;
         do {
-            System.out.println("If you created it, what do you think you could do to improve it?");
+            System.out.println(colour[1] + "If you created it, what do you think you could do to improve it?" + colour[5]);
             negativeReview = reviewScanner.nextLine();
         } while (negativeReview.equals(""));
         System.out.println("That's great.  Thanks.");
@@ -130,22 +140,22 @@ public class GameReviewProgram {
         String ratingInput;
         int gameRating = 0;
         do {
-            System.out.println("How many Stars would you rate it on a scale of 1-10, 1 being awful, 10 being the best!");
+            System.out.println(colour[1] + "How many Stars would you rate it on a scale of 1-10, 1 being awful, 10 being the best!" + colour[5]);
             ratingInput = reviewScanner.nextLine();
             try {   // Try, catch to catch out invalid input outwith integer values
                 gameRating = Integer.parseInt(ratingInput);
                 if (!(gameRating >= 1 && gameRating <= 10)) {
-                    System.out.println(gameRating + " is an incorrect entry.");
+                    System.out.println(colour[0] + gameRating + " is an incorrect entry." + colour[5]);
                 }
             } catch (InputMismatchException e) {
-                System.out.println("Incorrect entry.");
+                System.out.println(colour[0] + "Incorrect entry." + colour[5]);
                 reviewScanner.nextLine();
             } catch (NumberFormatException e){
-                System.out.println("Incorrect entry.");
+                System.out.println(colour[0] + "Incorrect entry." + colour[5]);
             }
 
         } while (!(gameRating >= 1 && gameRating <= 10));
-        System.out.println("You chose " + gameRating);
+        System.out.println(colour[2] + "You chose " + gameRating + colour[5]);
 
         // Create object to hold reviews
         GameReview review = new GameReview(gameName, positiveReview, negativeReview, gameRating);
@@ -161,23 +171,23 @@ public class GameReviewProgram {
     private static void viewReviews(Manager manager) {
 
         if (manager.getReviews().isEmpty()) {
-            System.out.println("There are no reviews to view.");
+            System.out.println(colour[0] + "There are no reviews to view." + colour[5]);
             return;
         }
 
-        System.out.println("------------------------------------");
-        System.out.println("--------GAME REVIEW SYSTEM----------");
-        System.out.println("------------------------------------");
+        System.out.println(colour[2] + "------------------------------------");
+        System.out.println("--------" + colour[4] + "GAME REVIEW SYSTEM" + colour[2] + "----------");
+        System.out.println("------------------------------------" + colour[5]);
         for (int i = 0; i < manager.getReviews().size(); i++) {
             GameReview review = manager.getReviews().get(i);
             System.out.println("");
-            System.out.println("------------------------------------");
-            System.out.println("------ Record #" + (i + 1) + "------");
-            System.out.println("Game: " + review.getGameName());
-            System.out.println("Pros: " + review.getPositiveReview());
-            System.out.println("Cons: " + review.getNegativeReview());
-            System.out.println("Rated: " + review.getGameRating() + " stars!");
-            System.out.println("-----------------------------------");
+            System.out.println(colour[1] + "------------------------------------");
+            System.out.println("------ " + colour[2]+ "Record #" + colour[5] + (i + 1) + "------");
+            System.out.println(colour[2] + "Game: " + colour[5] + review.getGameName());
+            System.out.println(colour[2] + "Pros: " + colour[5] + review.getPositiveReview());
+            System.out.println(colour[2] + "Cons: " + colour[5] + review.getNegativeReview());
+            System.out.println(colour[2] + "Rated: " + colour[5] + review.getGameRating() + " stars!");
+            System.out.println(colour[1] + "-----------------------------------" + colour[5]);
             System.out.println("");
 
         }
@@ -188,31 +198,31 @@ public class GameReviewProgram {
     private static void searchReviews(Scanner searchScanner, Manager manager) {
 
         if (manager.getReviews().isEmpty()) {
-            System.out.println("There are no reviews to search.");
+            System.out.println(colour[0] + "There are no reviews to search." + colour[5]);
             return;
         }
 
         String searchGameString;
         do {
-            System.out.println("Please enter the game name you wish to search for:");
+            System.out.println(colour[1] + "Please enter the game name you wish to search for:" + colour[5]);
             searchGameString = searchScanner.nextLine();
         } while (searchGameString.equals(""));
-        System.out.println("Searching for " + searchGameString + "...");
+        System.out.println(colour[4] + "Searching for " + searchGameString + "..." + colour[5]);
 
         ArrayList<GameReview> reviews = manager.searchForGame(searchGameString);
 
         if (!reviews.isEmpty()) {
             for (GameReview review : reviews) {
                 System.out.println("");
-                System.out.println("------------------------------------");
-                System.out.println("---- Review of: " + review.getGameName() + " ----");
-                System.out.println("Pros: " + review.getPositiveReview());
-                System.out.println("Cons: " + review.getNegativeReview());
-                System.out.println("Rated: " + review.getGameRating());
-                System.out.println("------------------------------------");
+                System.out.println(colour[2] + "------------------------------------");
+                System.out.println("---- Review of: "+ colour[4] + review.getGameName() + colour[2] + " ----");
+                System.out.println(colour[2] + "Pros: "+ colour[4] + review.getPositiveReview());
+                System.out.println(colour[2] + "Cons: " + colour[4] + review.getNegativeReview());
+                System.out.println(colour[2] + "Rated: " + colour[4] + review.getGameRating());
+                System.out.println(colour[2] + "------------------------------------" + colour[5]);
             }
         } else {
-            System.out.println("Sorry, review not found");
+            System.out.println(colour[0] + "Sorry, review not found" + colour[5]);
         }
 
     }
@@ -221,7 +231,7 @@ public class GameReviewProgram {
     private static void deleteReview(Scanner deleteScanner, Manager manager) {
 
         if (manager.getReviews().isEmpty()) {
-            System.out.println("There are no reviews to delete");
+            System.out.println(colour[0] + "There are no reviews to delete"+ colour[5]);
             return;
         }
         // viewReview method used to list all reviews with review numbers
@@ -234,30 +244,30 @@ public class GameReviewProgram {
 
         // Do while looping until record number is entered
         do {
-            System.out.println("Please enter Record number you wish to delete: ");
+            System.out.println(colour[1] + "Please enter Record number you wish to delete: " + colour[5]);
 
             try {
                 deleteReviewRecordNumber = deleteScanner.nextInt();
                 deleteScanner.nextLine();
                 if ((deleteReviewRecordNumber > totalReviews) || (deleteReviewRecordNumber <= 0)) {
-                    System.out.println(deleteReviewRecordNumber + " is an incorrect entry.");
+                    System.out.println(colour[0] + deleteReviewRecordNumber + " is an incorrect entry." + colour[5]);
                 }
             } catch (InputMismatchException e) {
-                System.out.println("Incorrect entry.");
+                System.out.println(colour[0] + "Incorrect entry." + colour[5]);
                 deleteScanner.nextLine();
             }
         } while ((deleteReviewRecordNumber > totalReviews) || (deleteReviewRecordNumber <= 0));
         do {
-            System.out.println("You have selected record # " + deleteReviewRecordNumber);
-            System.out.println("Are you sure? Y/N");
+            System.out.println(colour[4] + "You have selected record # " + deleteReviewRecordNumber + colour[5]);
+            System.out.println(colour[1] + "Are you sure? Y/N"+ colour[5]);
             deleteConfirm = deleteScanner.nextLine();
         } while ((!deleteConfirm.toLowerCase().equals("y")) && (!deleteConfirm.toLowerCase().equals("n")));
 
         if (deleteConfirm.toLowerCase().equals("y")) {
             manager.deleteReview(deleteReviewRecordNumber);
-            System.out.println("Record " + deleteReviewRecordNumber + " deleted");
+            System.out.println(colour[1] + "Record " + deleteReviewRecordNumber + " deleted" + colour[5]);
         } else if (deleteConfirm.toLowerCase().equals("n")) {
-            System.out.println("Delete cancelled");
+            System.out.println(colour[1] + "Delete cancelled" + colour[5]);
             return;
 
         }
@@ -267,12 +277,12 @@ public class GameReviewProgram {
     private static void saveAllReviews(Manager manager) {
 
         if (manager.getReviews().isEmpty()) {
-            System.out.println("There are no reviews to save.");
+            System.out.println(colour[0] + "There are no reviews to save." + colour[5]);
             return;
         }
 
         manager.saveToFile();
-        System.out.println("Reviews successfully saved!");
+        System.out.println(colour[1] + "Reviews successfully saved!" + colour[5]);
 
     }
 
