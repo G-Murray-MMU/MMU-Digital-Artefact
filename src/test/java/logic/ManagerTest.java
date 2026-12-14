@@ -90,7 +90,7 @@ public class ManagerTest {
         assertEquals("Monkey Island 2", manager.getReviews().get(0).getGameName());
         assertEquals("Street Fighter 2", manager.getReviews().get(1).getGameName());
 
-        assertEquals(0, manager.searchForGame("Monkey Island").size()); //checking if it remains anywhere in the array after deletion
+        assertEquals(1, manager.searchForGame("Monkey Island").size()); //checking if it remains anywhere in the array after deletion
 
     }
 

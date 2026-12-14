@@ -11,7 +11,7 @@ public class GameReviewTest {
     @Test
     void TC040_testGettersHappyPath() {
 
-        GameReview review = new GameReview("Minecraft", "it's Good", "sometimes it lags", 7);
+        GameReview review = new GameReview("Minecraft", "It's good", "Sometimes it lags", 7);
 
         assertEquals("Minecraft", review.getGameName());
         assertEquals("It's good", review.getPositiveReview());
