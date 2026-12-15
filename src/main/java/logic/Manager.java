@@ -3,7 +3,6 @@
 * This class adds, searches, retrieves and deletes reviews.
 * It also saves and loads all reviews to/from file  
  */
-
 package logic;
 
 import java.util.ArrayList;
@@ -51,7 +50,6 @@ public class Manager {
         return matchingGames;
     }
 
-
     // Deletes a review
     public void deleteReview(int reviewNumber) {
 
@@ -86,13 +84,13 @@ public class Manager {
     }
 
     // Loads all reviews from file back into the ArrayList
-    public void loadFromFile(){
+    public void loadFromFile() {
         _reviewOfGames.clear();
 
         try {
-            File reviewFile = new File ("reviewDataFile.txt");       
+            File reviewFile = new File("reviewDataFile.txt");
             Scanner loadReader = new Scanner(reviewFile);
-            while(loadReader.hasNextLine()){
+            while (loadReader.hasNextLine()) {
 
                 String data = loadReader.nextLine();
                 String[] partsOfData = data.split("\\|");
@@ -100,12 +98,11 @@ public class Manager {
                 GameReview review = new GameReview(partsOfData[0], partsOfData[1], partsOfData[2], gameRating);
                 _reviewOfGames.add(review);
 
-                
-            }     
-            
+            }
+
             System.out.println("Data loaded successfully.");
             loadReader.close();
-            
+
         } catch (FileNotFoundException e) {
 
             System.out.println("File not found!");

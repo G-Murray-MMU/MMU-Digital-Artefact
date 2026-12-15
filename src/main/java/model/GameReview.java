@@ -2,8 +2,7 @@
  Game Review stores each individual game review.
 This class stores the game name, positive review, 
 negative review and game rating.
-*/
-
+ */
 package model;
 
 public class GameReview {
@@ -14,9 +13,8 @@ public class GameReview {
     private String _negativeReview;
     private int _gameRating;
 
-
     // Creates the constructors to store the game name, positive review, negative review and game rating.
-        public GameReview(String gameName, String positiveReview, String negativeReview, int gameRating) {
+    public GameReview(String gameName, String positiveReview, String negativeReview, int gameRating) {
         this._gameName = gameName;
         this._positiveReview = positiveReview;
         this._negativeReview = negativeReview;

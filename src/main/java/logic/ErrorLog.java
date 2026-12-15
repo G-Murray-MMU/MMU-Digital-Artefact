@@ -3,7 +3,6 @@
 * Errors are written to errorlog.txt toether with date and timestamp
 * to help with analysis of defects.
  */
-
 package logic;
 
 import java.io.File;
@@ -28,16 +27,17 @@ public class ErrorLog {
 
         }
     }
+
     // Delete logFile
     public static void deleteLog() {
 
-            File logFile = new File("errorLog.txt");
-            if (logFile.exists()) {
-                logFile.delete();
-                System.out.println("Log file deleted!");
-            } else {
-                System.out.println("Error deleting Log File!");
-            }
+        File logFile = new File("errorLog.txt");
+        if (logFile.exists()) {
+            logFile.delete();
+            System.out.println("Log file deleted!");
+        } else {
+            System.out.println("Error deleting Log File!");
+        }
 
     }
 
