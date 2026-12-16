@@ -5,23 +5,23 @@
  */
 package logic;
 
-import java.util.ArrayList;
-import java.util.Scanner;
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.io.FileNotFoundException;
+import java.util.ArrayList;
+import java.util.Scanner;
 
 import model.GameReview;
 
 public class Manager {
 
     // Creates all game reviews entered by the users in this array
-    private ArrayList<GameReview> _reviewOfGames;
+    private final ArrayList<GameReview> _reviewOfGames;
 
     // Creates the constructors to store the game reviews
     public Manager() {
-        this._reviewOfGames = new ArrayList<GameReview>();
+        this._reviewOfGames = new ArrayList<>();
     }
 
     // Adds a new game review object to the list of stored reviews
