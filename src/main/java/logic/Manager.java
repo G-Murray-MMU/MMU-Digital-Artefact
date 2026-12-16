@@ -17,7 +17,7 @@ import model.GameReview;
 public class Manager {
 
     // Creates all game reviews entered by the users in this array
-    private final ArrayList<GameReview> _reviewOfGames;
+    private final ArrayList<GameReview> _reviewOfGames;  // set as final to prevent it being reassigned in future.
 
     // Creates the constructors to store the game reviews
     public Manager() {
@@ -78,7 +78,7 @@ public class Manager {
 
         } catch (IOException e) {
             System.out.println("An error occurred!");
-            ErrorLog.logError("Manager: Line 83 - An error occurred!");
+            ErrorLog.logError("Manager: Line 81 - An error occurred!");
 
         }
     }
@@ -106,7 +106,7 @@ public class Manager {
         } catch (FileNotFoundException e) {
 
             System.out.println("File not found!");
-            ErrorLog.logError("Manager: Line 112 - File not found!");
+            ErrorLog.logError("Manager: Line 109 - File not found!");
         }
 
     }

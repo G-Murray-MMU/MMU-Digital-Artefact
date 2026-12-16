@@ -145,6 +145,8 @@ public class GameReviewProgram {
         // Add game rating
         String ratingInput;
         int gameRating = 0;
+
+        // do while on add game rating to loop if invalid rating is entered.
         do {
             System.out.println(colour[1] + "How many Stars would you rate it on a scale of 1-10, 1 being awful, 10 being the best!" + colour[5]);
             ratingInput = reviewScanner.nextLine();
@@ -155,11 +157,11 @@ public class GameReviewProgram {
                 }
             } catch (InputMismatchException e) {
                 System.out.println(colour[0] + "Incorrect entry." + colour[5]);
-                ErrorLog.logError("Line 156 - Incorrect entry.");
+                ErrorLog.logError("Line 160 - Incorrect entry.");
                 reviewScanner.nextLine();
             } catch (NumberFormatException e) {
                 System.out.println(colour[0] + "Incorrect entry." + colour[5]);
-                ErrorLog.logError("Line 160 - Incorrect entry.");
+                ErrorLog.logError("Line 164 - Incorrect entry.");
             }
 
         } while (!(gameRating >= 1 && gameRating <= 10));
@@ -180,7 +182,7 @@ public class GameReviewProgram {
 
         if (manager.getReviews().isEmpty()) {
             System.out.println(colour[0] + "There are no reviews to view." + colour[5]);
-            ErrorLog.logError("Line 181 - There are no reviews to view.");
+            ErrorLog.logError("Line 185 - There are no reviews to view.");
             return;
         }
 
@@ -208,7 +210,7 @@ public class GameReviewProgram {
 
         if (manager.getReviews().isEmpty()) {
             System.out.println(colour[0] + "There are no reviews to search." + colour[5]);
-            ErrorLog.logError("Line 209 - There are no reviews to search.");
+            ErrorLog.logError("Line 213 - There are no reviews to search.");
             return;
         }
 
@@ -233,7 +235,7 @@ public class GameReviewProgram {
             }
         } else {
             System.out.println(colour[0] + "Sorry, review not found." + colour[5]);
-            ErrorLog.logError("Line 234 - Review not found.");
+            ErrorLog.logError("Line 238 - Review not found.");
         }
 
     }
@@ -243,7 +245,7 @@ public class GameReviewProgram {
 
         if (manager.getReviews().isEmpty()) {
             System.out.println(colour[0] + "There are no reviews to delete." + colour[5]);
-            ErrorLog.logError("Line 244 -There are no reviews to delete.");
+            ErrorLog.logError("Line 248 -There are no reviews to delete.");
             return;
         }
         // viewReview method used to list all reviews with review numbers
@@ -263,11 +265,11 @@ public class GameReviewProgram {
                 deleteScanner.nextLine();
                 if ((deleteReviewRecordNumber > totalReviews) || (deleteReviewRecordNumber <= 0)) {
                     System.out.println(colour[0] + deleteReviewRecordNumber + " is an incorrect entry." + colour[5]);
-                    ErrorLog.logError("Line 264 - " + deleteReviewRecordNumber + " is an incorrect entry.");
+                    ErrorLog.logError("Line 268 - " + deleteReviewRecordNumber + " is an incorrect entry.");
                 }
             } catch (InputMismatchException e) {
                 System.out.println(colour[0] + "Incorrect entry." + colour[5]);
-                ErrorLog.logError("Line 268 - Incorrect entry.");
+                ErrorLog.logError("Line 272 - Incorrect entry.");
                 deleteScanner.nextLine();
             }
         } while ((deleteReviewRecordNumber > totalReviews) || (deleteReviewRecordNumber <= 0));
@@ -290,7 +292,7 @@ public class GameReviewProgram {
 
         if (manager.getReviews().isEmpty()) {
             System.out.println(colour[0] + "There are no reviews to save." + colour[5]);
-            ErrorLog.logError("Line 293 - There are no reviews to save.");
+            ErrorLog.logError("Line 295 - There are no reviews to save.");
             return;
         }
 

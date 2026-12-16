@@ -16,7 +16,7 @@ public class ErrorLog {
     public static void logError(String errorMessage) {
         try {
             File logFile = new File("errorLog.txt");
-            FileWriter logErrorWriter = new FileWriter(logFile, true);
+            FileWriter logErrorWriter = new FileWriter(logFile, true); //set as true to append to the log file.
             String logLine = LocalDateTime.now() + " - " + errorMessage + "\n";
             logErrorWriter.write(logLine);
 
